@@ -241,6 +241,7 @@ class HyMT2TranslationNode:
 
         # temperature=0 → greedy decode (do_sample must be False)
         gen_kwargs: dict = dict(
+            input_ids=inputs,
             max_new_tokens=max_tokens,
             repetition_penalty=repetition_penalty,
         )
@@ -254,7 +255,7 @@ class HyMT2TranslationNode:
             gen_kwargs["do_sample"] = False
 
         with torch.no_grad():
-            outputs = loaded_model.generate(**inputs, **gen_kwargs)
+            outputs = loaded_model.generate(**gen_kwargs)
 
         # Strip the prompt tokens before decoding
         prompt_length = inputs.shape[-1]
